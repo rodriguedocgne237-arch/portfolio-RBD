@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rodrigue Baudouin Docgne — Ingénieur AMO & Travaux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0d1117;
+  --ink-mid: #1e2530;
+  --stone: #2c3440;
+  --steel: #3d4f63;
+  --fog: #8b9ab0;
+  --mist: #c4cdd9;
+  --cloud: #eef1f5;
+  --white: #f9fafc;
+  --gold: #b8925a;
+  --gold-light: #d4ac78;
+  --gold-pale: #f0e6d3;
+  --accent: #2d5a8e;
+  --accent-bright: #4478b8;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--white);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--cloud); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 4rem;
+  height: 68px;
+  background: rgba(13,17,23,0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(184,146,90,0.2);
+}
+.nav-logo {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--gold);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+.nav-links {
+  display: flex; gap: 2.5rem; list-style: none;
+}
+.nav-links a {
+  font-size: 0.72rem;
+  color: var(--mist);
+  text-decoration: none;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color 0.25s;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+}
+.nav-links a:hover { color: var(--gold-light); }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--ink);
+  position: relative;
+  overflow: hidden;
+  padding-top: 68px;
+}
+.hero-content {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 6rem 5rem 6rem 6rem;
+  position: relative; z-index: 2;
+}
+.hero-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--gold);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.hero-tag::before {
+  content: '';
+  display: block; width: 40px; height: 1px;
+  background: var(--gold);
+}
+.hero-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 5vw, 5rem);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.05;
+  margin-bottom: 0.5rem;
+}
+.hero-name em {
+  color: var(--gold-light);
+  font-style: italic;
+}
+.hero-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--fog);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 2.5rem;
+}
+.hero-summary {
+  font-size: 1rem;
+  color: var(--mist);
+  line-height: 1.8;
+  max-width: 480px;
+  margin-bottom: 3rem;
+  font-weight: 300;
+}
+.hero-stats {
+  display: flex; gap: 3rem; margin-bottom: 3rem;
+}
+.stat-item { display: flex; flex-direction: column; gap: 0.2rem; }
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 400;
+  color: var(--gold-light);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.65rem;
+  color: var(--fog);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.hero-cta {
+  display: flex; gap: 1.2rem; flex-wrap: wrap;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 0.9rem 2rem;
+  background: var(--gold);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: all 0.3s;
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 0.9rem 2rem;
+  border: 1px solid rgba(184,146,90,0.4);
+  color: var(--mist);
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: all 0.3s;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
+
+.hero-visual {
+  position: relative;
+  overflow: hidden;
+}
+.hero-img-main {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0.6;
+  filter: grayscale(30%);
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--ink) 0%, transparent 60%);
+}
+.hero-badge {
+  position: absolute; bottom: 3rem; right: 3rem;
+  background: rgba(13,17,23,0.85);
+  border: 1px solid rgba(184,146,90,0.35);
+  padding: 1.2rem 1.6rem;
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+.hero-badge-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem;
+  color: var(--gold-light);
+  display: block;
+  line-height: 1;
+}
+.hero-badge-text {
+  font-size: 0.6rem;
+  color: var(--fog);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  display: block;
+  margin-top: 0.3rem;
+}
+
+/* Hero decorative grid lines */
+.hero-grid {
+  position: absolute; inset: 0; z-index: 1;
+  opacity: 0.04;
+  background-image:
+    linear-gradient(var(--gold) 1px, transparent 1px),
+    linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ── SECTION BASE ── */
+section { position: relative; }
+.section-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 7rem 3rem;
+}
+.section-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--gold);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  display: flex; align-items: center; gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+.section-label::after {
+  content: '';
+  display: block; flex: 1;
+  height: 1px; background: linear-gradient(90deg, rgba(184,146,90,0.4), transparent);
+  max-width: 200px;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+.section-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+.section-sub {
+  font-size: 0.95rem;
+  color: var(--steel);
+  font-weight: 300;
+  line-height: 1.7;
+  max-width: 620px;
+}
+
+/* ── ABOUT ── */
+#about { background: var(--white); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  margin-top: 4rem;
+  align-items: start;
+}
+.about-text p {
+  font-size: 0.97rem;
+  color: var(--stone);
+  line-height: 1.85;
+  font-weight: 300;
+  margin-bottom: 1.4rem;
+}
+.about-text p:last-child { margin-bottom: 0; }
+.about-highlights {
+  display: flex; flex-direction: column; gap: 1.2rem;
+  margin-top: 2.5rem;
+}
+.highlight-item {
+  display: flex; align-items: flex-start; gap: 1rem;
+  padding: 1.2rem 1.4rem;
+  border-left: 2px solid var(--gold);
+  background: var(--cloud);
+}
+.highlight-icon {
+  width: 32px; height: 32px;
+  background: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.9rem;
+}
+.highlight-text strong {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  margin-bottom: 0.2rem;
+}
+.highlight-text span {
+  font-size: 0.8rem;
+  color: var(--fog);
+}
+
+.about-sidebar {
+  display: flex; flex-direction: column; gap: 2rem;
+}
+.info-card {
+  background: var(--ink);
+  color: var(--white);
+  padding: 2.5rem;
+}
+.info-card-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--gold);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 1.6rem;
+}
+.info-rows { display: flex; flex-direction: column; gap: 0.8rem; }
+.info-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.info-row:last-child { border-bottom: none; padding-bottom: 0; }
+.info-key {
+  font-size: 0.7rem;
+  color: var(--fog);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.info-val {
+  font-size: 0.85rem;
+  color: var(--mist);
+  font-weight: 300;
+  text-align: right;
+}
+.cert-badge {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid rgba(184,146,90,0.3);
+  background: rgba(184,146,90,0.04);
+}
+.cert-icon {
+  font-size: 1.4rem;
+  min-width: 36px; text-align: center;
+}
+.cert-text {
+  font-size: 0.78rem;
+  color: var(--fog);
+  line-height: 1.4;
+}
+.cert-text strong { color: var(--gold-light); display: block; }
+
+/* ── COMPETENCES ── */
+#competences { background: var(--ink); }
+#competences .section-title { color: var(--white); }
+#competences .section-sub { color: var(--fog); }
+#competences .section-label { color: var(--gold); }
+
+.skills-layout {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5px;
+  margin-top: 4rem;
+  background: rgba(255,255,255,0.05);
+}
+.skill-block {
+  background: var(--ink-mid);
+  padding: 2.2rem 2rem;
+  transition: background 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.skill-block::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s;
+}
+.skill-block:hover { background: #212b38; }
+.skill-block:hover::before { transform: scaleX(1); }
+
+.skill-glyph {
+  width: 44px; height: 44px;
+  margin-bottom: 1.2rem;
+  position: relative;
+}
+
+/* SVG glyphs for skill icons */
+.glyph-svg { width: 44px; height: 44px; }
+
+.skill-name {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--gold-light);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+.skill-tags {
+  display: flex; flex-direction: column; gap: 0.3rem;
+}
+.skill-tag {
+  font-size: 0.72rem;
+  color: var(--fog);
+  padding: 0.2rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-weight: 300;
+}
+.skill-tag:last-child { border-bottom: none; }
+
+/* Languages & tools */
+.skills-extra {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 1.5px;
+  background: rgba(255,255,255,0.05);
+}
+.skills-extra-block {
+  background: var(--ink-mid);
+  padding: 2.5rem 2.5rem;
+}
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.tool-item {
+  display: flex; flex-direction: column; gap: 0.5rem;
+}
+.tool-name {
+  font-size: 0.7rem;
+  color: var(--mist);
+  letter-spacing: 0.05em;
+}
+.tool-bar-wrap {
+  height: 3px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.tool-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  border-radius: 2px;
+}
+.lang-items {
+  display: flex; gap: 2rem; margin-top: 1.5rem; flex-wrap: wrap;
+}
+.lang-item {
+  display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+}
+.lang-ring {
+  width: 60px; height: 60px;
+  position: relative;
+}
+.lang-ring svg { width: 60px; height: 60px; transform: rotate(-90deg); }
+.lang-ring circle { fill: none; stroke-width: 3; }
+.lang-ring .track { stroke: rgba(255,255,255,0.08); }
+.lang-ring .fill { stroke: var(--gold); stroke-linecap: round; transition: stroke-dashoffset 1s; }
+.lang-name {
+  font-size: 0.65rem;
+  color: var(--fog);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.lang-level {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--gold-light);
+}
+
+/* ── EXPERIENCES ── */
+#experiences { background: var(--cloud); }
+
+.exp-timeline {
+  margin-top: 4rem;
+  display: flex; flex-direction: column; gap: 0;
+  position: relative;
+}
+.exp-timeline::before {
+  content: '';
+  position: absolute; left: 180px; top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, var(--gold) 0%, rgba(184,146,90,0.2) 100%);
+}
+
+.exp-item {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 0;
+  position: relative;
+}
+.exp-date {
+  padding: 2.5rem 2rem 2.5rem 0;
+  text-align: right;
+}
+.exp-period {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  line-height: 1.6;
+}
+.exp-company-badge {
+  font-size: 0.65rem;
+  color: var(--fog);
+  margin-top: 0.4rem;
+  font-weight: 300;
+}
+
+.exp-dot {
+  position: absolute;
+  left: 174px;
+  top: 3rem;
+  width: 13px; height: 13px;
+  background: var(--gold);
+  border-radius: 50%;
+  border: 3px solid var(--cloud);
+}
+.exp-dot.current {
+  background: var(--accent-bright);
+  box-shadow: 0 0 0 4px rgba(68,120,184,0.2);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(68,120,184,0.2); }
+  50% { box-shadow: 0 0 0 8px rgba(68,120,184,0.1); }
+}
+
+.exp-body {
+  padding: 2.5rem 0 2.5rem 3rem;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.exp-item:last-child .exp-body { border-bottom: none; }
+
+.exp-role {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.2;
+  margin-bottom: 0.3rem;
+}
+.exp-org {
+  font-size: 0.72rem;
+  color: var(--accent);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+}
+.exp-location {
+  font-size: 0.7rem;
+  color: var(--fog);
+  margin-bottom: 1.2rem;
+  font-weight: 300;
+}
+.exp-desc {
+  font-size: 0.88rem;
+  color: var(--stone);
+  line-height: 1.75;
+  font-weight: 300;
+  margin-bottom: 1.2rem;
+}
+.exp-tags {
+  display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.2rem;
+}
+.exp-tag {
+  font-size: 0.62rem;
+  padding: 0.3rem 0.8rem;
+  background: rgba(45,90,142,0.08);
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid rgba(45,90,142,0.15);
+  border-radius: 0;
+}
+.exp-achievements {
+  list-style: none;
+  display: flex; flex-direction: column; gap: 0.4rem;
+}
+.exp-achievements li {
+  font-size: 0.82rem;
+  color: var(--stone);
+  font-weight: 300;
+  padding-left: 1.2rem;
+  position: relative;
+  line-height: 1.5;
+}
+.exp-achievements li::before {
+  content: '—';
+  position: absolute; left: 0;
+  color: var(--gold);
+  font-size: 0.7rem;
+}
+.exp-gallery {
+  display: flex; gap: 0.8rem; margin-top: 1.4rem; flex-wrap: wrap;
+}
+.exp-gallery img {
+  width: 120px; height: 80px;
+  object-fit: cover;
+  filter: grayscale(20%);
+  cursor: pointer;
+  transition: all 0.3s;
+  border: 1px solid transparent;
+}
+.exp-gallery img:hover {
+  filter: grayscale(0);
+  border-color: var(--gold);
+  transform: scale(1.04);
+}
+
+/* ── PROJETS ── */
+#projets { background: var(--white); }
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 4rem;
+  background: var(--mist);
+}
+.project-card {
+  background: var(--white);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.4s;
+}
+.project-card:first-child {
+  grid-column: span 2;
+}
+.project-img-wrap {
+  position: relative;
+  overflow: hidden;
+  height: 260px;
+}
+.project-card:first-child .project-img-wrap {
+  height: 340px;
+}
+.project-img-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s;
+  filter: grayscale(20%);
+}
+.project-card:hover .project-img-wrap img {
+  transform: scale(1.06);
+  filter: grayscale(0);
+}
+.project-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(0deg, rgba(13,17,23,0.8) 0%, transparent 55%);
+  transition: opacity 0.3s;
+}
+.project-label-wrap {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 1.5rem 1.6rem;
+}
+.project-category {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.55rem;
+  color: var(--gold);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+.project-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--white);
+  line-height: 1.2;
+}
+.project-card:first-child .project-name { font-size: 1.7rem; }
+
+.project-body {
+  padding: 1.4rem 1.6rem;
+}
+.project-detail {
+  font-size: 0.8rem;
+  color: var(--stone);
+  font-weight: 300;
+  line-height: 1.6;
+  margin-bottom: 0.8rem;
+}
+.project-budget {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+}
+
+/* ── FORMATION ── */
+#formation { background: var(--ink); }
+#formation .section-title { color: var(--white); }
+#formation .section-sub { color: var(--fog); }
+
+.edu-items {
+  display: flex; flex-direction: column; gap: 0;
+  margin-top: 3.5rem;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.edu-item {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  transition: background 0.3s;
+}
+.edu-item:last-child { border-bottom: none; }
+.edu-item:hover { background: rgba(255,255,255,0.02); }
+
+.edu-meta {
+  padding: 2rem 2rem;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.edu-year {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  margin-bottom: 0.5rem;
+}
+.edu-school {
+  font-size: 0.75rem;
+  color: var(--fog);
+  font-weight: 300;
+  line-height: 1.4;
+}
+.edu-body {
+  padding: 2rem 2.5rem;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.edu-degree {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--white);
+  margin-bottom: 0.4rem;
+}
+.edu-desc {
+  font-size: 0.75rem;
+  color: var(--fog);
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+/* ── CONTACT ── */
+#contact { background: var(--cloud); }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  margin-top: 4rem;
+  align-items: center;
+}
+.contact-text p {
+  font-size: 0.95rem;
+  color: var(--stone);
+  font-weight: 300;
+  line-height: 1.75;
+  margin-bottom: 2rem;
+}
+.contact-items {
+  display: flex; flex-direction: column; gap: 1rem;
+}
+.contact-item {
+  display: flex; align-items: center; gap: 1.2rem;
+  padding: 1rem 1.2rem;
+  background: var(--white);
+  border-left: 3px solid transparent;
+  transition: border-color 0.3s;
+  text-decoration: none;
+}
+.contact-item:hover { border-left-color: var(--gold); }
+.contact-icon {
+  width: 36px; height: 36px;
+  background: var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.contact-icon svg { width: 16px; height: 16px; }
+.contact-label {
+  font-size: 0.65rem;
+  color: var(--fog);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: block;
+}
+.contact-value {
+  font-size: 0.85rem;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.contact-form {
+  background: var(--ink);
+  padding: 3rem;
+}
+.form-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  color: var(--white);
+  margin-bottom: 0.3rem;
+}
+.form-sub {
+  font-size: 0.75rem;
+  color: var(--fog);
+  font-weight: 300;
+  margin-bottom: 2rem;
+}
+.form-group {
+  margin-bottom: 1.2rem;
+}
+.form-label {
+  display: block;
+  font-size: 0.62rem;
+  color: var(--fog);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.form-input, .form-textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--white);
+  padding: 0.9rem 1rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 300;
+  outline: none;
+  transition: border-color 0.3s;
+  resize: none;
+}
+.form-input:focus, .form-textarea:focus {
+  border-color: rgba(184,146,90,0.4);
+}
+.form-textarea { height: 100px; }
+.form-btn {
+  width: 100%;
+  padding: 1rem;
+  background: var(--gold);
+  color: var(--ink);
+  border: none;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: background 0.3s;
+  margin-top: 0.5rem;
+}
+.form-btn:hover { background: var(--gold-light); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink);
+  padding: 2.5rem 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(184,146,90,0.15);
+}
+.footer-name {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.footer-copy {
+  font-size: 0.7rem;
+  color: var(--fog);
+  font-weight: 300;
+}
+
+/* ── LIGHTBOX ── */
+.lightbox {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.92);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 90vw;
+  max-height: 88vh;
+  object-fit: contain;
+  border: 1px solid rgba(184,146,90,0.2);
+}
+.lb-close {
+  position: absolute; top: 2rem; right: 2rem;
+  width: 44px; height: 44px;
+  background: rgba(184,146,90,0.2);
+  border: 1px solid rgba(184,146,90,0.4);
+  color: var(--gold);
+  font-size: 1.4rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.lb-close:hover { background: rgba(184,146,90,0.35); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  #hero { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .hero-content { padding: 4rem 2rem; }
+  .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .skills-layout { grid-template-columns: 1fr 1fr; }
+  .skills-extra { grid-template-columns: 1fr; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .project-card:first-child { grid-column: span 1; }
+  .exp-timeline::before { left: 0; }
+  .exp-item { grid-template-columns: 1fr; }
+  .exp-date { display: none; }
+  .exp-dot { display: none; }
+  .exp-body { padding: 2rem 0; }
+  nav { padding: 0 1.5rem; }
+  .nav-links { display: none; }
+  .section-inner { padding: 5rem 1.5rem; }
+  .edu-item { grid-template-columns: 1fr; }
+  .edu-meta { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 1rem; }
+  footer { flex-direction: column; gap: 1rem; text-align: center; }
+}
+
+/* ── SCROLL ANIMATIONS ── */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">R.B. Docgne · AMO</div>
+  <ul class="nav-links">
+    <li><a href="#about">Profil</a></li>
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#experiences">Expériences</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#formation">Formation</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Ingénieur · Consultant</div>
+    <h1 class="hero-name">Rodrigue<br><em>Baudouin</em><br>Docgne</h1>
+    <div class="hero-title">Ingénieur Travaux · AMO · Chargé de Projet Infrastructures</div>
+    <p class="hero-summary">
+      Ingénieur-consultant en infrastructures avec plus de 5 ans d'expérience dans le pilotage de projets publics complexes et la gestion d'ouvrages d'art. Assistance à la Maîtrise d'Ouvrage, passation de marchés, coordination technique, suivi de travaux et suivi financier.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">5+</span>
+        <span class="stat-label">Ans d'exp.</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">90%</span>
+        <span class="stat-label">Réduction réserves</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">80%</span>
+        <span class="stat-label">Délais respectés</span>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Collaborer ensemble →</a>
+      <a href="#experiences" class="btn-outline">Voir les missions</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img class="hero-img-main" src="images/Photo CV Rodrigue - Copie.jpg" alt="Viaducs ouvrages d'art">
+    <div class="hero-overlay"></div>
+    <div class="hero-badge">
+      <span class="hero-badge-num">PMP</span>
+      <span class="hero-badge-text">En cours · 2026</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">01 · Profil</div>
+    <h2 class="section-title">Une expertise au cœur<br>des <em>infrastructures</em></h2>
+    <div class="about-grid">
+      <div class="about-text fade-up">
+        <p>Ingénieur spécialisé en management de chantier, je pilote des projets d'infrastructure complexes en position d'Assistance à la maîtrise d'ouvrage ou maîtrise d'oeuvre d'exécution pour des clients institutionnels exigeants tels que Vinci, ESCOTA, SETEC etc...</p>
+        <p>Mon positionnement est résolument transversal : je maîtrise aussi bien la dimension technique (Suivi de travaux, pathologies, entretien, rhéhabilitation et rénovation...) que la dimension contractuelle et financière (CCTP, DCE, marchés publics, Loi MOP, Planification...)</p>
+        <p>Diplômé de l'Institut 2iE de Ouagadougou et de l'ISBA-TP de Marseille, j'ai construit mon parcours sur deux continents — Afrique-Europe — avec une exigence constante de rigueur, de coordination et de résultats mesurables.</p>
+        <div class="about-highlights">
+          <div class="highlight-item">
+            <div class="highlight-icon">
+              <svg viewBox="0 0 20 20" fill="none" stroke="#0d1117" stroke-width="1.8">
+                <rect x="3" y="3" width="14" height="14" rx="0"/>
+                <path d="M7 10l2 2 4-4"/>
+              </svg>
+            </div>
+            <div class="highlight-text">
+              <strong>Réduction de 90% des réserves</strong>
+              <span>Mission MOE chez Vertex Ingénierie — Opérations Préalables à la Réception</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon">
+              <svg viewBox="0 0 20 20" fill="none" stroke="#0d1117" stroke-width="1.8">
+                <circle cx="10" cy="10" r="7"/>
+                <path d="M10 6v4l2.5 2.5"/>
+              </svg>
+            </div>
+            <div class="highlight-text">
+              <strong>80% de délais tenus</strong>
+              <span>Planification et conduite d'opération sur le patrimoine autoroutier Vinci</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon">
+              <svg viewBox="0 0 20 20" fill="none" stroke="#0d1117" stroke-width="1.8">
+                <path d="M4 16V9l6-5 6 5v7H4z"/>
+                <path d="M8 16v-5h4v5"/>
+              </svg>
+            </div>
+            <div class="highlight-text">
+              <strong>+2,5M€ de projets supervisés</strong>
+              <span>Diagnostics, instrumentation, travaux d'entretien ouvrages d'art A8</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-sidebar fade-up">
+        <div class="info-card">
+          <div class="info-card-title">Informations</div>
+          <div class="info-rows">
+            <div class="info-row">
+              <span class="info-key">Disponibilité</span>
+              <span class="info-val">Immédiate</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Mobilité</span>
+              <span class="info-val">National</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Permis</span>
+              <span class="info-val">Permis B</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Localisation</span>
+              <span class="info-val">France</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Statut</span>
+              <span class="info-val">Consultant/CDI </span>
+            </div>
+          </div>
+        </div>
+        <div class="cert-badge">
+          <div class="cert-icon">⬡</div>
+          <div class="cert-text">
+            <strong>PMP — Project Management Professional</strong>
+            Certification en cours · Livraison 2026
+          </div>
+        </div>
+        <div class="cert-badge">
+          <div class="cert-icon">◈</div>
+          <div class="cert-text">
+            <strong>Ingénieur spécialisé Ouvrages d'Art</strong>
+            BAC+6 · ISBA-TP Marseille
+          </div>
+        </div>
+        <div class="cert-badge">
+          <div class="cert-icon">◈</div>
+          <div class="cert-text">
+            <strong>Ingénieur Bâtiments et Travaux Publics</strong>
+            BAC+5 · Institut 2iE Ouagadougou
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETENCES -->
+<section id="competences">
+  <div class="section-inner">
+    <div class="section-label" style="color:var(--gold)">02 · Compétences</div>
+    <h2 class="section-title" style="color:var(--white)">Maîtrises <em>techniques</em><br>& opérationnelles</h2>
+
+    <div class="skills-layout fade-up">
+
+      <!-- Block 1: AMO -->
+      <div class="skill-block">
+        <div class="skill-glyph">
+          <svg class="glyph-svg" viewBox="0 0 44 44" fill="none">
+            <rect x="4" y="4" width="36" height="36" rx="0" stroke="#b8925a" stroke-width="1.2"/>
+            <path d="M12 22h20M22 12v20" stroke="#b8925a" stroke-width="1.2"/>
+            <circle cx="22" cy="22" r="4" stroke="#d4ac78" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <div class="skill-name">Assistance à la Maîtrise d'Ouvrage</div>
+        <div class="skill-tags">
+          <div class="skill-tag">Pilotage et conduite d'opération</div>
+          <div class="skill-tag">Aide à la definition des programmes</div>
+          <div class="skill-tag">Élaboration DCE & appels d'offres</div>
+          <div class="skill-tag">Analyse des offres & attribution des marchés</div>
+          <div class="skill-tag">Coordination MOE / entreprises / CSPS</div>
+        </div>
+      </div>
+
+      <!-- Block 2: Conception -->
+      <div class="skill-block">
+        <div class="skill-glyph">
+          <svg class="glyph-svg" viewBox="0 0 44 44" fill="none">
+            <circle cx="22" cy="22" r="14" stroke="#b8925a" stroke-width="1.2"/>
+            <circle cx="22" cy="22" r="6" stroke="#d4ac78" stroke-width="1.2"/>
+            <line x1="22" y1="4" x2="22" y2="12" stroke="#b8925a" stroke-width="1"/>
+            <line x1="22" y1="32" x2="22" y2="40" stroke="#b8925a" stroke-width="1"/>
+            <line x1="4" y1="22" x2="12" y2="22" stroke="#b8925a" stroke-width="1"/>
+            <line x1="32" y1="22" x2="40" y2="22" stroke="#b8925a" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="skill-name">Maîrise d'Oeuvre BTP </div>
+        <div class="skill-tags">
+          <div class="skill-tag">Pilotage de chantiers multi-corps d'état</div>
+          <div class="skill-tag">OPR, levées de reserves & réception</div>
+          <div class="skill-tag">Rédaction des cahiers de charges</div>
+          <div class="skill-tag">Métrés & coûts prévisionnels</div>
+          <div class="skill-tag">Cordination sécurité et qualité</div>
+        </div>
+      </div>
+
+      <!-- Block 3: Gestion projet -->
+      <div class="skill-block">
+        <div class="skill-glyph">
+          <svg class="glyph-svg" viewBox="0 0 44 44" fill="none">
+            <rect x="6" y="10" width="32" height="6" rx="0" stroke="#b8925a" stroke-width="1.2"/>
+            <rect x="6" y="20" width="22" height="6" rx="0" stroke="#b8925a" stroke-width="1.2" opacity="0.7"/>
+            <rect x="6" y="30" width="28" height="6" rx="0" stroke="#b8925a" stroke-width="1.2" opacity="0.5"/>
+            <line x1="36" y1="4" x2="36" y2="40" stroke="#d4ac78" stroke-width="1" stroke-dasharray="2 2"/>
+          </svg>
+        </div>
+        <div class="skill-name">Gestion de Projet</div>
+        <div class="skill-tags">
+          <div class="skill-tag">Planification MS Project</div>
+          <div class="skill-tag">Suivi budgétaire & traçabilité</div>
+          <div class="skill-tag">Gestion risques & conformité</div>
+          <div class="skill-tag">Animations des réunions & comptes rendus</div>
+          <div class="skill-tag">OPR & Reception</div>
+        </div>
+      </div>
+
+      <!-- Block 4: Ouvrages d'art -->
+      <div class="skill-block">
+        <div class="skill-glyph">
+          <svg class="glyph-svg" viewBox="0 0 44 44" fill="none">
+            <path d="M4 32 Q14 14 22 32 Q30 14 40 32" stroke="#b8925a" stroke-width="1.2" fill="none"/>
+            <line x1="4" y1="32" x2="40" y2="32" stroke="#d4ac78" stroke-width="1.2"/>
+            <line x1="14" y1="32" x2="14" y2="22" stroke="#b8925a" stroke-width="1"/>
+            <line x1="30" y1="32" x2="30" y2="22" stroke="#b8925a" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="skill-name">Ouvrages d'Art et Infrastructures</div>
+        <div class="skill-tags">
+          <div class="skill-tag">Diagnostic & Analyse des IDP</div>
+          <div class="skill-tag">Instrumentation et pathologies structurelles</div>
+          <div class="skill-tag">Stratégie d'entretien & maintenance</div>
+          <div class="skill-tag">Ponts : OAC, OANC & OH</div>
+          <div class="skill-tag">Diagnostic & entretien des pathologies de chaussées</div>
+        </div>
+      </div>
+
+      <!-- Block 5: Marchés publics  -->
+            <div class="skill-block">
+        <div class="skill-glyph">
+          <svg class="glyph-svg" viewBox="0 0 44 44" fill="none">
+            <rect x="10" y="4" width="24" height="36" rx="0" stroke="#b8925a" stroke-width="1.2"/>
+            <line x1="15" y1="13" x2="29" y2="13" stroke="#d4ac78" stroke-width="1"/>
+            <line x1="15" y1="18" x2="29" y2="18" stroke="#b8925a" stroke-width="1" opacity="0.6"/>
+            <line x1="15" y1="23" x2="24" y2="23" stroke="#b8925a" stroke-width="1" opacity="0.6"/>
+            <path d="M15 31 l3 3 6-6" stroke="#d4ac78" stroke-width="1.2"/>
+          </svg>
+        </div> 
+        <div class="skill-name">Marché Publics</div>
+        <div class="skill-tags">
+          <div class="skill-tag">Code de la commande publique (loi MOP)</div>
+          <div class="skill-tag">Rédaction des piéces contractuelles</div>
+          <div class="skill-tag">Passation & suivi des marchés</div>
+          <div class="skill-tag">Gestion des avenants & litiges</div>
+          <div class="skill-tag">Droit de la construction</div>
+        </div>
+      </div>
+
+      <!-- Block 6: Compétences tranversales -->
+      <div class="skill-block">
+        <div class="skill-glyph">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="10" r="3" stroke="#b8952a" stroke-width="1.8" fill="none"/>
+            <circle cx="8" cy="26" r="3" stroke="#10665f" stroke-width="1.8" fill="none"/>
+            <circle cx="28" cy="26" r="3" stroke="#10665f" stroke-width="1.8" fill="none"/>
+            <line x1="15.5" y1="12.5" x2="10" y2="23" stroke="#10665f" stroke-width="1.3"/>
+            <line x1="20.5" y1="12.5" x2="26" y2="23" stroke="#10665f" stroke-width="1.3"/>
+            <line x1="11" y1="26" x2="25" y2="26" stroke="#b8952a" stroke-width="1.3"/>
+          </svg>
+        </div>
+        <div class="skill-name">Compétences tranversales</div>
+        <div class="skill-tags">
+          <div class="skill-tag">Coordination multi-intervenants</div>
+          <div class="skill-tag">Analyse & synthése de rapports</div>
+          <div class="skill-tag">Gestion des priorités & organisation</div>
+          <div class="skill-tag">Proccess Interne client</div>
+          <div class="skill-tag">Adaptabilité internationale</div>
+        </div>
+      </div>
+
+    </div><!-- skills-layout -->
+
+    <div class="skills-extra fade-up">
+      <div class="skills-extra-block">
+        <div class="info-card-title" style="color:var(--gold);font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;">Logiciels & Outils</div>
+        <div class="tools-grid">
+          <div class="tool-item">
+            <span class="tool-name">Suite Office</span>
+            <div class="tool-bar-wrap"><div class="tool-bar" style="width:100%"></div></div>
+          </div>
+          <div class="tool-item">
+            <span class="tool-name">AutoCAD</span>
+            <div class="tool-bar-wrap"><div class="tool-bar" style="width:95%"></div></div>
+          </div>
+          <div class="tool-item">
+            <span class="tool-name">MS Project</span>
+            <div class="tool-bar-wrap"><div class="tool-bar" style="width:85%"></div></div>
+          </div>
+          <div class="tool-item">
+            <span class="tool-name">Revit/ArchiCAD</span>
+            <div class="tool-bar-wrap"><div class="tool-bar" style="width:65%"></div></div>
+          </div>
+          <div class="tool-item">
+            <span class="tool-name">SAP</span>
+            <div class="tool-bar-wrap"><div class="tool-bar" style="width:60%"></div></div>
+          </div>
+          <div class="tool-item">
+            <span class="tool-name">Robot Structural</span>
+            <div class="tool-bar-wrap"><div class="tool-bar" style="width:60%"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="skills-extra-block">
+        <div class="info-card-title" style="color:var(--gold);font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;">Langues</div>
+        <div class="lang-items">
+          <div class="lang-item">
+            <div class="lang-ring">
+              <svg viewBox="0 0 60 60">
+                <circle class="track" cx="30" cy="30" r="26" stroke-dasharray="163" stroke-dashoffset="0"/>
+                <circle class="fill" cx="30" cy="30" r="26" stroke-dasharray="163" stroke-dashoffset="0" data-pct="100"/>
+              </svg>
+              <span class="lang-level">C2</span>
+            </div>
+            <span class="lang-name">Français</span>
+          </div>
+          <div class="lang-item">
+            <div class="lang-ring">
+              <svg viewBox="0 0 60 60">
+                <circle class="track" cx="30" cy="30" r="26" stroke-dasharray="163" stroke-dashoffset="0"/>
+                <circle class="fill" cx="30" cy="30" r="26" stroke-dasharray="163" stroke-dashoffset="40" data-pct="75"/>
+              </svg>
+              <span class="lang-level">B2</span>
+            </div>
+            <span class="lang-name">Anglais</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCES -->
+<section id="experiences">
+  <div class="section-inner">
+    <div class="section-label">03 · Expériences</div>
+    <h2 class="section-title">Parcours <em>professionnel</em></h2>
+    <p class="section-sub">Cinq ans de missions progressivement complexifiées, de la conduite de travaux terrain à l'AMO stratégique pour des concessionnaires autoroutiers.</p>
+
+    <div class="exp-timeline">
+
+            <!-- EXP 1 : EP2C ENERGY -->
+      <div class="exp-item Cfade-up">
+        <div class="exp-date">
+          <div class="exp-period">2026 — 2027</div>
+          <div class="exp-company-badge">France · Isère</div>
+        </div>
+        <div class="exp-dot current"></div>
+        <div class="exp-body">
+          <div class="exp-org">EP2C — Client : SETEC ALS </div>
+          <div class="exp-role">Consultant Ingénieur Travaux </div>
+          <div class="exp-location">Grenoble, France</div>
+          <p class="exp-desc">
+            Mission de Maîtrise d'Oeuvre travaux. Autoroutes A48/A49, Travaux de GC comportant la démolition totale ou partielle des postes de Péages (caniveaux, dalles de caniveaux, d'îlots de péage en béton), réalisation complète ou partielle de dalles et d'îlots en béton, VRD et assainissement liés aux travaux de GC.
+          </p>
+          <div class="exp-tags">
+            <span class="exp-tag">MOE</span>
+            <span class="exp-tag">Ouvrages d'art</span>
+            <span class="exp-tag">Marchés publics</span>
+            <span class="exp-tag">Sécurité</span>
+            <span class="exp-tag">MS Project</span>
+          </div>
+          <ul class="exp-achievements">
+            <li>Participation au suivi et au pilotage de travaux de génie civil sur des gares de péage autoroutières AREA/APRR</li>
+            <li>Suivi opérationnel des travaux incluant démolition et reconstruction d’ouvrages en béton (caniveaux, dalles et îlots de péage)</li>
+            <li>Contrôle de la conformité technique des ouvrages et vérification du respect des exigences qualité, sécurité et environnement</li>
+            <li>Coordination des interfaces entre les entreprises travaux et l’exploitant afin d’assurer la continuité de l’exploitation des gares de péage durant le chantier</li>
+            <li>Contribution au suivi contractuel des opérations incluant situations de travaux, ordres de service et analyse des écarts coûts/délais</li>
+            <li>Suivi de l’avancement des travaux et analyse des plannings pour anticiper les contraintes techniques et d’exploitation</li>
+          </ul>
+          <div class="exp-gallery">
+            <img src="images/setec.png" alt="SETEC" onclick="openLB(this.src)">
+            <img src="images/ep2c.png" alt="EP2C" onclick="openLB(this.src)">
+          </div>
+        </div>
+      </div>
+
+      <!-- EXP 2 : FORKO -->
+      <div class="exp-item fade-up">
+        <div class="exp-date">
+          <div class="exp-period">2024 — 2026</div>
+          <div class="exp-company-badge">France · PACA</div>
+        </div>
+        <div class="exp-dot current"></div>
+        <div class="exp-body">
+          <div class="exp-org">FORKO Conseil — Client : Vinci Autoroutes / ESCOTA</div>
+          <div class="exp-role">Consultant AMO — Ingénieur Projet Infrastructures</div>
+          <div class="exp-location">Mandelieu-la-Napoule, France</div>
+          <p class="exp-desc">
+            Mission d'Assistance à la Maîtrise d'Ouvrage sur le patrimoine autoroutier ESCOTA (A8). Pilotage des programmes d'entretien des ouvrages d'art, de la définition des besoins jusqu'à la réception des travaux, avec une traçabilité financière rigoureuse sous SAP.
+          </p>
+          <div class="exp-tags">
+            <span class="exp-tag">AMO</span>
+            <span class="exp-tag">Ouvrages d'art</span>
+            <span class="exp-tag">Marchés publics</span>
+            <span class="exp-tag">SAP</span>
+            <span class="exp-tag">ISO 45001</span>
+            <span class="exp-tag">MS Project</span>
+          </div>
+          <ul class="exp-achievements">
+            <li>Diagnostics & instrumentation de 5 viaducs sur la A8 (Baousset, Gorbio, Rank, Pala) — budget 620k€</li>
+            <li>Pilotage de l'entretien annuel des ouvrages hydrauliques (15 ouvrages/an) — 800k€/an</li>
+            <li>Élaboration des DCE, BPU et enveloppes budgétaires pour l'ensemble des appels d'offres</li>
+            <li>Participation à la stratégie d'entretien 2024–2026 et 2027–2032 (politique de bon état de fin de concession)</li>
+            <li>Animation de la politique HSE (ISO 45001 / ISO 14001) sur toutes les opérations</li>
+          </ul>
+          <div class="exp-gallery">
+            <img src="images/01.jpg" alt="Manutention" onclick="openLB(this.src)">
+            <img src="images/03.jpg" alt="Instrumentation" onclick="openLB(this.src)">
+            <img src="images/04.jpg" alt="poutre" onclick="openLB(this.src)">
+            <img src="images/WhatsApp Image 2026-03-10 at 23.10.10 (5).jpeg" alt="Entretien d'ouvrage" onclick="openLB(this.src)">
+            <img src="images/WhatsApp Image 2026-03-10 at 23.10.10 (2).jpeg" alt="Entretien d'ouvrage" onclick="openLB(this.src)">
+            <img src="images/photo_2026-05-14_19-24-52.JPG" alt="Entretien d'ouvrage" onclick="openLB(this.src)">
+          </div>
+        </div>
+      </div>
+
+      <!-- EXP 2 : VERTEX -->
+      <div class="exp-item fade-up">
+        <div class="exp-date">
+          <div class="exp-period">2023</div>
+          <div class="exp-company-badge">France · Var</div>
+        </div>
+        <div class="exp-dot"></div>
+        <div class="exp-body">
+          <div class="exp-org">VERTEX Ingénierie</div>
+          <div class="exp-role">Ingénieur Travaux BTP — Maîtrise d'œuvre</div>
+          <div class="exp-location">Toulon, France</div>
+          <p class="exp-desc">
+            Pilotage simultané de 3 projets BTP en position de MOE. Suivi technique, coordination des corps de métier, gestion des Opérations Préalables à la Réception avec un taux de succès de 90%.
+          </p>
+          <div class="exp-tags">
+            <span class="exp-tag">MOE</span>
+            <span class="exp-tag">Gros œuvre</span>
+            <span class="exp-tag">OPR</span>
+            <span class="exp-tag">CCTP / DPGF</span>
+            <span class="exp-tag">Robot Structural</span>
+          </div>
+          <ul class="exp-achievements">
+            <li>Construction centre de santé Aubagne "La Maison du Lion" — coordination gros œuvre + façade</li>
+            <li>Réhabilitation École de musique Laragne-Montéglin</li>
+            <li>Aménagement Parc Berger Marseille</li>
+            <li>Rénovation des collèges (Gustave Roux, Barjols, François Luesse)</li>
+            <li>Conception d'un Ouvrage de soutènement à Salerne</li>
+          </ul>
+          <div class="exp-gallery">
+            <img src="images/5.jpg" alt="Chantier vertex" onclick="openLB(this.src)">
+            <img src="images/3.png" alt="Collége" onclick="openLB(this.src)">
+            <img src="images/5.png" alt="Plans" onclick="openLB(this.src)">
+            <img src="images/WhatsApp Image 2026-03-10 at 18.10.33.jpeg" alt="Chantier" onclick="openLB(this.src)">
+            <img src="images/IMG_20230727_111358.JPG" alt="Compact" onclick="openLB(this.src)">
+            <img src="images/IMG_20230706_183439.jpg" alt="jorge fissure" onclick="openLB(this.src)">
+          </div>
+        </div>
+      </div>
+
+      <!-- EXP 3 : SUPER CONFORT -->
+      <div class="exp-item fade-up">
+        <div class="exp-date">
+          <div class="exp-period">2022</div>
+          <div class="exp-company-badge">Cameroun</div>
+        </div>
+        <div class="exp-dot"></div>
+        <div class="exp-body">
+          <div class="exp-org">SUPER CONFORT BTP</div>
+          <div class="exp-role">Ingénieur Travaux — Infrastructures routières</div>
+          <div class="exp-location">Yaoundé, Cameroun</div>
+          <p class="exp-desc">
+            Construction d'une route de 33km (SOA–ESSE–AWAE) et ses ouvrages annexes (ponts, buses, dalots). Budget : 11,9 Mds FCFA (~17,6M€). Vérification du dimensionnement chaussée, planification hebdomadaire et coordination terrain.
+          </p>
+          <div class="exp-tags">
+            <span class="exp-tag">Route 33km</span>
+            <span class="exp-tag">Ouvrages hydrauliques</span>
+            <span class="exp-tag">Alizé LCPC</span>
+            <span class="exp-tag">AutoCAD</span>
+          </div>
+          <ul class="exp-achievements">
+            <li>Vérification du dimensionnement de chaussée sur 33km de tracé routier</li>
+            <li>Élaboration des plans d'exécution & contrôle des ouvrages annexes (dalots, buses)</li>
+            <li>Planning hebdomadaire et organisation des équipes terrain</li>
+          </ul>
+          <div class="exp-gallery">
+            <img src="images/1.png" alt="Buse" onclick="openLB(this.src)">
+            <img src="images/IMG_20240625_000010.jpg" alt="Route" onclick="openLB(this.src)">
+            <img src="images/carte.png" alt="Carte" onclick="openLB(this.src)">
+            <img src="images/photo_2026-05-14_19-23-50.jpg" alt="Compact" onclick="openLB(this.src)">
+            <img src="images/WhatsApp Image 2026-03-11 at 01.53.11 (1).jpeg" alt="Carriere" onclick="openLB(this.src)">
+            <img src="images/WhatsApp Image 2026-03-10 at 18.10.35 (2).jpeg" alt="Image BTP" onclick="openLB(this.src)">
+          </div>
+        </div>
+      </div>
+
+      <!-- EXP 4 : BECCOTEC -->
+      <div class="exp-item fade-up">
+        <div class="exp-date">
+          <div class="exp-period">2020 — 2022</div>
+          <div class="exp-company-badge">Burkina Faso</div>
+        </div>
+        <div class="exp-dot"></div>
+        <div class="exp-body">
+          <div class="exp-org">BECCOTEC BTP</div>
+          <div class="exp-role">Assistant Chef de Projet — Infrastructures & Ouvrages d'Art</div>
+          <div class="exp-location">Ouagadougou, Burkina Faso</div>
+          <p class="exp-desc">
+            Conducteur de travaux sur projets privés et collectivités locales : ouvrages d'art (PICF), bâtiments publics. Planification, coordination et gestion complète des chantiers.
+          </p>
+          <div class="exp-tags">
+            <span class="exp-tag">Ouvrages d'art</span>
+            <span class="exp-tag">PICF</span>
+            <span class="exp-tag">Bâtiments publics</span>
+            <span class="exp-tag">Primavera P6</span>
+          </div>
+          <ul class="exp-achievements">
+            <li>Pont de Yalgo sur la RN3 & Pont de Badara sur la RN8 — Région Hauts-Bassins</li>
+            <li>Maîtrise d'œuvre sur ouvrages d'art et bâtiments publics</li>
+            <li>Diagnostics structurels, planification et coordination terrain</li>
+          </ul>
+          <div class="exp-gallery">
+            <img src="images/WhatsApp Image 2026-03-10 at 18.10.34 (1).jpeg" alt="Chantier" onclick="openLB(this.src)">
+            <img src="images/IMG_20250408_003804.jpg" alt="RN8" onclick="openLB(this.src)">
+            <img src="images/WhatsApp Image 2026-03-10 at 18.10.34 (6).jpeg" alt="Chantier" onclick="openLB(this.src)">
+            <img src="images/WhatsApp Image 2026-03-10 at 18.10.35 (3).jpeg" alt="Chantier" onclick="openLB(this.src)">
+            <img src="images/WhatsApp Image 2026-03-10 at 18.10.35 (1).jpeg" alt="Compact" onclick="openLB(this.src)">
+            <img src="C:\Users\rodri\Desktop\MON-PORTFOLIO\images\WhatsApp Image 2026-03-10 at 18.10.34 (4).jpeg" alt="liaison metal beton" onclick="openLB(this.src)">
+          </div>
+        </div>
+      </div>
+
+    </div><!-- exp-timeline -->
+  </div>
+</section>
+
+<!-- PROJETS -->
+<section id="projets">
+  <div class="section-inner">
+    <div class="section-label">04 · Projets sélectionnés</div>
+    <h2 class="section-title">Réalisations <em>notables</em></h2>
+    <p class="section-sub">Une sélection de projets emblématiques issus de mon parcours, illustrant la diversité de mes domaines d'intervention.</p>
+
+    <div class="projects-grid fade-up">
+
+      <div class="project-card">
+        <div class="project-img-wrap">
+          <img src="images/WhatsApp Image 2026-03-11 at 01.34.59.jpeg" alt="Viaducs A8">
+          <div class="project-overlay"></div>
+          <div class="project-label-wrap">
+            <div class="project-category">AMO · Ouvrages d'art</div>
+            <div class="project-name">Diagnostics & Instrumentation —<br>5 Viaducs A8 ESCOTA</div>
+          </div>
+        </div>
+        <div class="project-body">
+          <p class="project-detail">Pilotage des IDP, instrumentation structurelle et programme de travaux sur les viaducs Baousset, Gorbio, Rank et Pala. Coordination MOE, CSPS et entreprises.</p>
+          <div class="project-budget">Budget global : > 620 k€ HT</div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img-wrap">
+          <img src="images/WhatsApp Image 2026-03-11 at 01.53.11.jpeg" alt="CENTRE DE SANTE D'AUBAGNE">
+          <div class="project-overlay"></div>
+          <div class="project-label-wrap">
+            <div class="project-category">MOE · Bâtiment</div>
+            <div class="project-name">Centre de santé<br>Aubagne</div>
+          </div>
+        </div>
+        <div class="project-body">
+          <p class="project-detail">Supervision gros œuvre, terrassement et corps d'état secondaires. OPR avec taux de réussite 90%.</p>
+          <div class="project-budget">Maison du Lion — Aubagne</div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img-wrap">
+          <img src="images/IMG_20240625_000557.jpg" alt="Route Cameroun">
+          <div class="project-overlay"></div>
+          <div class="project-label-wrap">
+            <div class="project-category">Infrastructure · Route</div>
+            <div class="project-name">Route 33km<br>SOA–ESSE–AWAE</div>
+          </div>
+        </div>
+        <div class="project-body">
+          <p class="project-detail">Construction d'infrastructure routière et ouvrages annexes au Cameroun. Dimensionnement chaussée, coordination terrain.</p>
+          <div class="project-budget">Budget : ~17,6 M€</div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img-wrap">
+          <img src="images/mur de salerne.png" alt="Soutènement">
+          <div class="project-overlay"></div>
+          <div class="project-label-wrap">
+            <div class="project-category">Structure · Génie civil</div>
+            <div class="project-name">Mur de soutènement<br>Salerne</div>
+          </div>
+        </div>
+        <div class="project-body">
+          <p class="project-detail">Dimensionnement et suivi d'exécution d'un ouvrage de soutènement. Calcul béton armé et rédaction pièces contractuelles.</p>
+          <div class="project-budget">MOE VERTEX — PACA</div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img-wrap">
+          <img src="images/WhatsApp Image 2026-03-10 at 18.10.34 (3).jpeg" alt="Ponts Burkina">
+          <div class="project-overlay"></div>
+          <div class="project-label-wrap">
+            <div class="project-category">Ouvrages d'art · Ponts</div>
+            <div class="project-name">Ponts RN3 & RN8<br>Burkina Faso</div>
+          </div>
+        </div>
+        <div class="project-body">
+          <p class="project-detail">Maîtrise d'œuvre sur le pont de Yalgo (RN3) et le pont de Badara (RN8, Hauts-Bassins). Coordination et contrôle exécution.</p>
+          <div class="project-budget">BECCOTEC BTP — Ouagadougou</div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img-wrap">
+          <img src="images/2.png" alt="Ouvrages hydrauliques">
+          <div class="project-overlay"></div>
+          <div class="project-label-wrap">
+            <div class="project-category">AMO · Entretien</div>
+            <div class="project-name">Entretien Annuel<br>Ouvrages Hydrauliques</div>
+          </div>
+        </div>
+        <div class="project-body">
+          <p class="project-detail">Pilotage annuel de l'entretien de 15 ouvrages hydrauliques sur le réseau ESCOTA. Élaboration DCE et suivi financier SAP.</p>
+          <div class="project-budget">800 k€ HT / an — A8 ESCOTA</div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img-wrap">
+          <img src="images/photo_2026-05-14_19-25-52.jpg" alt="Pont">
+          <div class="project-overlay"></div>
+          <div class="project-label-wrap">
+            <div class="project-category">Structure · Génie civil</div>
+            <div class="project-name">Ferraillage Culée C0 <br> A7 - Création PS 298 </div>
+          </div>
+        </div>
+        <div class="project-body">
+          <p class="project-detail">Projet de deux demi-diffusseurs de Porte de Drôme-Ardèche sur la A7 - Réseau ASF. Travaux de ferraillage et de coulage de la culée du PS 298 </p>
+          <div class="project-budget">MOE SETEC — ALBON</div>
+        </div>
+      </div>
+      
+      <div class="project-card">
+        <div class="project-img-wrap">
+          <img src="images/IMG_20230622_075416.jpg" alt="PARC BERGER">
+          <div class="project-overlay"></div>
+          <div class="project-label-wrap">
+            <div class="project-category">MOE · Bâtiment</div>
+            <div class="project-name">PARC BERGER<br>Marseille</div>
+          </div>
+        </div>
+        <div class="project-body">
+          <p class="project-detail">Supervision du ravalement de façade et de réaménagement des immeubles le PHOEBUS, le CLIO et le GALATEE .</p>
+          <div class="project-budget">MOE VERTEX - PACA</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FORMATION -->
+<section id="formation">
+  <div class="section-inner">
+    <div class="section-label" style="color:var(--gold)">05 · Formation</div>
+    <h2 class="section-title" style="color:var(--white)">Parcours <em>académique</em></h2>
+
+    <div class="edu-items fade-up">
+      <div class="edu-item">
+        <div class="edu-meta">
+          <div class="edu-year">2026 · En cours</div>
+          <div class="edu-school">PMI — Project Management Institute</div>
+        </div>
+        <div class="edu-body">
+          <div class="edu-degree">Certification PMP — Project Management Professional</div>
+          <div class="edu-desc">Certification internationale en management de projet. Cadre méthodologique PMBOK appliqué aux projets de génie civil et d'infrastructure.</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-meta">
+          <div class="edu-year"></div>
+          <div class="edu-school">ISBA-TP — Marseille, France</div>
+        </div>
+        <div class="edu-body">
+          <div class="edu-degree">Diplôme d'Ingénieur spécialisé en Ouvrages d'Art (BAC+6)</div>
+          <div class="edu-desc">Gestion de projet, méthodologie de construction, Droit des Marchés, Réglementation ouvrages d'art. Eurocodes, pathologies, ingénierie des structures.</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-meta">
+          <div class="edu-year"></div>
+          <div class="edu-school">Institut 2iE — Ouagadougou, Burkina Faso</div>
+        </div>
+        <div class="edu-body">
+          <div class="edu-degree">Diplôme d'Ingénieur Génie Civil (BAC+5)</div>
+          <div class="edu-desc">Calcul de structure, aménagement routier, droit de la construction, géotechnique, pathologie des matériaux, hydraulique, environnement.</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-meta">
+          <div class="edu-year"></div>
+          <div class="edu-school">IUT — Bandjoun, Cameroun</div>
+        </div>
+        <div class="edu-body">
+          <div class="edu-degree">Licence Technologique BTP</div>
+          <div class="edu-desc">Fondamentaux du Bâtiment et Travaux Publics. Technologie des matériaux, dessin technique, métrés et topographie.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">06 · Contact</div>
+    <h2 class="section-title">Travaillons<br><em>ensemble</em></h2>
+
+    <div class="contact-grid">
+      <div>
+        <div class="contact-text">
+          <p>Disponible pour des missions de consultant AMO, chargé d'opération ou Ingénieur travaux au sein de structures publiques ou privées. N'hésitez pas à me contacter pour échanger sur vos besoins.</p>
+        </div>
+        <div class="contact-items">
+          <a href="tel:+33643248431" class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#b8925a" stroke-width="1.5">
+                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.92 1.18 2 2 0 012.92 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+              </svg>
+            </div>
+            <div>
+              <span class="contact-label">Téléphone</span>
+              <span class="contact-value">+33 (0)6 43 24 84 31</span>
+            </div>
+          </a>
+          <a href="mailto:rodriguedocgne237@gmail.com" class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#b8925a" stroke-width="1.5">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <div>
+              <span class="contact-label">Email</span>
+              <span class="contact-value">rodriguedocgne237@gmail.com</span>
+            </div>
+          </a>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#b8925a" stroke-width="1.5">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <span class="contact-label">Localisation & Mobilité</span>
+              <span class="contact-value">Auvergne-Rhône-Alpes, France</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <div class="form-title">Envoyer un message</div>
+        <div class="form-sub">Je réponds sous 24–48h</div>
+        <div class="form-group">
+          <label class="form-label">Nom & Prénom</label>
+          <input class="form-input" type="text" id="f-name" placeholder="Votre nom complet">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Organisation</label>
+          <input class="form-input" type="text" id="f-org" placeholder="Entreprise / Institution">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-input" type="email" id="f-email" placeholder="votre@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" id="f-msg" placeholder="Décrivez votre besoin ou votre proposition..."></textarea>
+        </div>
+        <button class="form-btn" onclick="sendMail()">Envoyer le message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Rodrigue Baudouin Docgne · AMO · Génie Civil</div>
+  <div class="footer-copy">© 2026 · Tous droits réservés</div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lb" onclick="closeLB()">
+  <button class="lb-close" onclick="closeLB()">✕</button>
+  <img id="lb-img" src="" alt="">
+</div>
+
+<script>
+// Lightbox
+function openLB(src) {
+  document.getElementById('lb-img').src = src;
+  document.getElementById('lb').classList.add('open');
+  event.stopPropagation();
+}
+function closeLB() {
+  document.getElementById('lb').classList.remove('open');
+}
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeLB(); });
+
+// Fade on scroll
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+// Contact form
+function sendMail() {
+  const name = document.getElementById('f-name').value;
+  const org = document.getElementById('f-org').value;
+  const email = document.getElementById('f-email').value;
+  const msg = document.getElementById('f-msg').value;
+  if(!name || !email || !msg) { alert('Merci de remplir les champs obligatoires.'); return; }
+  const subject = encodeURIComponent('Contact Portfolio — ' + org);
+  const body = encodeURIComponent('Bonjour Rodrigue,\n\n' + msg + '\n\nCordialement,\n' + name + '\n' + email);
+  window.location.href = 'mailto:rodriguedocgne237@gmail.com?subject=' + subject + '&body=' + body;
+}
+
+// Nav active state
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if(window.scrollY >= s.offsetTop - 100) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + current ? 'var(--gold-light)' : '';
+  });
+});
+</script>
+</body>
+</html>
